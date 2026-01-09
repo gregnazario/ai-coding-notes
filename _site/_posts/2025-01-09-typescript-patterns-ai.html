@@ -1,0 +1,286 @@
+<h2 id="introduction">Introduction</h2>
+
+<p>TypeScript’s type system and tooling make it particularly well-suited for AI-assisted development. Understanding how to effectively prompt AI tools for TypeScript development can significantly improve code quality and development speed.</p>
+
+<h2 id="typescript-specific-prompting">TypeScript-Specific Prompting</h2>
+
+<h3 id="1-type-first-prompts">1. Type-First Prompts</h3>
+
+<p>Always start with type definitions:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Instead of: "Create a user management function"</span>
+<span class="c1">// Use: "Create a user management function with these types:</span>
+<span class="kr">interface</span> <span class="nx">User</span> <span class="p">{</span>
+  <span class="nl">id</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">email</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">role</span><span class="p">:</span> <span class="dl">'</span><span class="s1">admin</span><span class="dl">'</span> <span class="o">|</span> <span class="dl">'</span><span class="s1">user</span><span class="dl">'</span><span class="p">;</span>
+  <span class="nl">createdAt</span><span class="p">:</span> <span class="nb">Date</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">interface</span> <span class="nx">CreateUserRequest</span> <span class="p">{</span>
+  <span class="nl">email</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">role</span><span class="p">:</span> <span class="dl">'</span><span class="s1">admin</span><span class="dl">'</span> <span class="o">|</span> <span class="dl">'</span><span class="s1">user</span><span class="dl">'</span><span class="p">;</span>
+<span class="p">}</span><span class="dl">"</span><span class="s2">
+</span></code></pre></div></div>
+
+<h3 id="2-strict-mode-prompts">2. Strict Mode Prompts</h3>
+
+<p>Specify TypeScript configuration:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create this component with TypeScript strict mode enabled:
+- No implicit any types
+- Strict null checks
+- No unused variables
+- Proper return type inference</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="3-framework-specific-patterns">3. Framework-Specific Patterns</h3>
+
+<h4 id="react-with-typescript">React with TypeScript</h4>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a React component with TypeScript:
+- Use functional components with hooks
+- Define proper props interface
+- Include forwardRef if needed
+- Use proper event handler types
+- Include children prop typing</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h4 id="nodejs-with-typescript">Node.js with TypeScript</h4>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create an Express route handler with TypeScript:
+- Use proper Request/Response types
+- Include async/await error handling
+- Define middleware types
+- Use proper status code types</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="advanced-typescript-prompting">Advanced TypeScript Prompting</h2>
+
+<h3 id="generic-type-patterns">Generic Type Patterns</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a generic repository pattern:
+interface Repository&lt;T&gt; {
+  findById(id: string): Promise&lt;T | null&gt;;
+  create(data: Omit&lt;T, 'id'&gt;): Promise&lt;T&gt;;
+  update(id: string, data: Partial&lt;T&gt;): Promise&lt;T&gt;;
+  delete(id: string): Promise&lt;void&gt;;
+}</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="utility-type-prompts">Utility Type Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create utility types for this interface:
+interface User {
+  id: string;
+  email: string;
+  password: string;
+  profile: UserProfile;
+}
+
+Generate:
+- CreateUserRequest (omit id, password)
+- UserResponse (omit password)
+- UpdateUserRequest (partial fields)</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="discriminated-union-prompts">Discriminated Union Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a discriminated union for API responses:
+type ApiResponse&lt;T&gt; = 
+  | { status: 'success'; data: T }
+  | { status: 'error'; error: string }
+  | { status: 'loading' };</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="code-organization-patterns">Code Organization Patterns</h2>
+
+<h3 id="module-structure-prompts">Module Structure Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a TypeScript module with this structure:
+- types/ (interface definitions)
+- services/ (business logic)
+- utils/ (helper functions)
+- constants/ (enum definitions)
+- index.ts (barrel exports)</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="barrel-export-prompts">Barrel Export Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create proper barrel exports for this module:
+// Export all types
+export type { User, Post, Comment } from './types';
+
+// Export all services
+export { UserService, PostService } from './services';
+
+// Re-export with aliases for convenience</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="testing-typescript-code">Testing TypeScript Code</h2>
+
+<h3 id="test-type-patterns">Test Type Patterns</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create Jest tests with TypeScript:
+- Use proper mocking types
+- Include type-safe test fixtures
+- Create typed mock factories
+- Use proper assertion types</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="component-testing">Component Testing</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create React Testing Library tests:
+- Use proper component props typing
+- Include user event types
+- Create typed render functions
+- Add accessibility test types</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="error-handling-patterns">Error Handling Patterns</h2>
+
+<h3 id="result-type-prompts">Result Type Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a Result type for error handling:
+type Result&lt;T, E = Error&gt; = 
+  | { success: true; data: T }
+  | { success: false; error: E };
+
+Use this pattern for async operations.</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="exception-handling">Exception Handling</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create custom error classes with TypeScript:
+class ValidationError extends Error {
+  constructor(
+    message: string,
+    public field: string,
+    public value: unknown
+  ) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="performance-optimization-prompts">Performance Optimization Prompts</h2>
+
+<h3 id="type-inference">Type Inference</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Optimize this code for better type inference:
+- Use const assertions where appropriate
+- Leverage type inference for better performance
+- Create specific types for better IntelliSense
+- Use readonly for immutable data</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="generic-constraints">Generic Constraints</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create generic functions with proper constraints:
+function createRepository&lt;T extends { id: string }&gt;(
+  modelName: string
+): Repository&lt;T&gt; {
+  // Implementation
+}</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="integration-patterns">Integration Patterns</h2>
+
+<h3 id="api-client-prompts">API Client Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a type-safe API client:
+- Use proper axios response types
+- Include request interceptor types
+- Add error handling with typed responses
+- Create typed API endpoints</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="database-integration">Database Integration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create TypeScript database integration:
+- Use proper ORM types (Prisma/TypeORM)
+- Include migration type safety
+- Create typed query builders
+- Add transaction type safety</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="common-typescript-prompting-mistakes">Common TypeScript Prompting Mistakes</h2>
+
+<h3 id="1-ignoring-type-safety">1. Ignoring Type Safety</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ❌ Bad: "Create a function that returns data"</span>
+<span class="c1">// ✅ Good: "Create a function that returns Promise&lt;UserResponse&gt;"</span>
+</code></pre></div></div>
+
+<h3 id="2-using-any-type">2. Using <code class="language-plaintext highlighter-rouge">any</code> Type</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ❌ Bad: "Use any for flexibility"</span>
+<span class="c1">// ✅ Good: "Create proper type definitions instead of using any"</span>
+</code></pre></div></div>
+
+<h3 id="3-missing-null-checks">3. Missing Null Checks</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ❌ Bad: "Access properties directly"</span>
+<span class="c1">// ✅ Good: "Include proper null checks with optional chaining"</span>
+</code></pre></div></div>
+
+<h2 id="refactoring-prompts">Refactoring Prompts</h2>
+
+<h3 id="type-migration">Type Migration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Migrate this JavaScript code to TypeScript:
+- Add proper type annotations
+- Create interface definitions
+- Include generic types where appropriate
+- Maintain backward compatibility</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="code-improvement">Code Improvement</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Improve this TypeScript code:
+- Reduce type complexity
+- Use utility types effectively
+- Improve type inference
+- Add better error messages</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="tooling-prompts">Tooling Prompts</h2>
+
+<h3 id="eslint-configuration">ESLint Configuration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create ESLint rules for TypeScript:
+- Enable @typescript-eslint/recommended
+- Add strict type checking rules
+- Include import/order rules
+- Configure prettier integration</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="build-configuration">Build Configuration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create tsconfig.json for this project:
+- Enable strict mode
+- Include proper path mapping
+- Configure build targets
+- Add declaration file generation</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ol>
+  <li><strong>Start with types</strong> - Define interfaces before implementation</li>
+  <li><strong>Be specific</strong> about TypeScript configuration and strictness</li>
+  <li><strong>Use generics</strong> appropriately for reusable code</li>
+  <li><strong>Include testing</strong> with proper type safety</li>
+  <li><strong>Leverage utility types</strong> for better type manipulation</li>
+</ol>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://www.typescriptlang.org/handbook/">TypeScript Handbook</a></li>
+  <li><a href="https://react-typescript-cheatsheet.netlify.app/">React TypeScript Cheatsheet</a></li>
+  <li><a href="https://typescript-eslint.io/rules/">TypeScript ESLint Rules</a></li>
+</ul>
+
+<p>By following these TypeScript-specific prompting patterns, you’ll get more type-safe and maintainable code from AI assistants.</p>

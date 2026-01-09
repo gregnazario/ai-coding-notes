@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-01-09T15:46:29-05:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">AI Coding Notes</title><subtitle>Tips and tricks for coding with AI, including AGENTS.md examples and codebase patterns</subtitle><author><name>Greg Nazar</name></author><entry><title type="html">Effective Prompts for Python Codebases</title><link href="http://localhost:4000/tips/2025/01/09/effective-prompts-python.html" rel="alternate" type="text/html" title="Effective Prompts for Python Codebases" /><published>2025-01-09T00:00:00-05:00</published><updated>2025-01-09T00:00:00-05:00</updated><id>http://localhost:4000/tips/2025/01/09/effective-prompts-python</id><content type="html" xml:base="http://localhost:4000/tips/2025/01/09/effective-prompts-python.html"><![CDATA[<h2 id="introduction">Introduction</h2>
+
+<p>Working with AI coding assistants on Python projects requires understanding how to craft effective prompts that leverage Python’s conventions and ecosystem. This guide covers proven patterns for getting the best results from AI tools when working with Python codebases.</p>
+
+<h2 id="understanding-python-context">Understanding Python Context</h2>
+
+<p>Python projects have specific characteristics that AI assistants need to understand:</p>
+
+<ul>
+  <li><strong>Package management</strong> (pip, conda, poetry)</li>
+  <li><strong>Virtual environments</strong></li>
+  <li><strong>Type hints</strong> and static analysis</li>
+  <li><strong>Testing frameworks</strong> (pytest, unittest)</li>
+  <li><strong>Documentation standards</strong> (docstrings)</li>
+</ul>
+
+<h2 id="prompt-patterns-for-python">Prompt Patterns for Python</h2>
+
+<h3 id="1-environment-aware-prompts">1. Environment-Aware Prompts</h3>
+
+<p>Always specify your Python environment and dependencies:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Instead of: "Create a function to process data"
+# Use: "Create a function using pandas and numpy to process CSV data. 
+# Assume Python 3.9+ with type hints enabled."
+</span></code></pre></div></div>
+
+<h3 id="2-convention-focused-prompts">2. Convention-Focused Prompts</h3>
+
+<p>Reference Python conventions explicitly:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Good prompt example
+</span><span class="sh">"</span><span class="s">Create a Python class following PEP 8 style guidelines:
+- Use snake_case for methods and variables
+- Include type hints for all parameters and return values
+- Add comprehensive docstrings in Google format
+- Use dataclasses if appropriate</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="3-testing-inclusive-prompts">3. Testing-Inclusive Prompts</h3>
+
+<p>Request tests along with implementation:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Implement a user authentication module with:
+- Password hashing using bcrypt
+- JWT token generation
+- Include pytest unit tests with &gt;90% coverage
+- Add error handling for edge cases</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h2 id="codebase-specific-patterns">Codebase-Specific Patterns</h2>
+
+<h3 id="django-projects">Django Projects</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Django prompt pattern:
+- Create a custom user model extending AbstractUser
+- Include proper model validation
+- Add Django REST Framework serializers
+- Include admin.py configuration
+- Follow Django naming conventions</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="data-science-projects">Data Science Projects</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Data science prompt pattern:
+- Use pandas for data manipulation
+- Include matplotlib/seaborn visualizations
+- Add Jupyter notebook examples
+- Follow scikit-learn patterns for ML models
+- Include proper data validation</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="fastapi-projects">FastAPI Projects</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">FastAPI prompt pattern:
+- Use Pydantic models for data validation
+- Include proper HTTP status codes
+- Add async/await patterns where appropriate
+- Include OpenAPI documentation
+- Follow dependency injection patterns</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h2 id="advanced-prompting-techniques">Advanced Prompting Techniques</h2>
+
+<h3 id="1-context-setting">1. Context Setting</h3>
+
+<p>Provide relevant context about your codebase structure:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Context: I</span><span class="sh">'</span><span class="s">m working on a Flask application with these existing models:
+- User (id, email, password_hash)
+- Post (id, user_id, content, created_at)
+
+Please create a comment system that integrates with this existing structure.</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="2-style-consistency">2. Style Consistency</h3>
+
+<p>Reference existing code patterns:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Follow the existing error handling pattern in this codebase:
+- Use custom exception classes
+- Return consistent error responses
+- Log errors with appropriate levels
+- Include user-friendly error messages</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="3-performance-considerations">3. Performance Considerations</h3>
+
+<p>Specify performance requirements:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Create a database query function that:
+- Uses SQLAlchemy ORM efficiently
+- Implements proper indexing
+- Includes query optimization
+- Handles large datasets (&gt;100k rows)
+- Includes pagination support</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h2 id="common-python-prompting-mistakes">Common Python Prompting Mistakes</h2>
+
+<h3 id="1-ignoring-type-hints">1. Ignoring Type Hints</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># ❌ Bad: "Create a function to process data"
+# ✅ Good: "Create a function with type hints: def process_data(df: pd.DataFrame) -&gt; pd.DataFrame"
+</span></code></pre></div></div>
+
+<h3 id="2-not-specifying-python-version">2. Not Specifying Python Version</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># ❌ Bad: "Use modern Python features"
+# ✅ Good: "Use Python 3.9+ features including type hints and walrus operator"
+</span></code></pre></div></div>
+
+<h3 id="3-forgetting-error-handling">3. Forgetting Error Handling</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># ❌ Bad: "Create a file reader"
+# ✅ Good: "Create a file reader with proper exception handling for FileNotFoundError and PermissionError"
+</span></code></pre></div></div>
+
+<h2 id="testing-prompts">Testing Prompts</h2>
+
+<h3 id="unit-test-generation">Unit Test Generation</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Generate pytest tests for this function:
+- Include edge cases (empty input, None values)
+- Test both success and failure scenarios
+- Use parametrized tests for multiple inputs
+- Include fixtures for test data setup</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="integration-test-prompts">Integration Test Prompts</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Create integration tests for this API endpoint:
+- Test authentication flows
+- Include database transaction testing
+- Test error responses
+- Mock external dependencies</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h2 id="code-review-prompts">Code Review Prompts</h2>
+
+<p>When asking for code reviews, be specific:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Review this Python code for:
+- PEP 8 compliance
+- Type hint coverage
+- Performance bottlenecks
+- Security vulnerabilities
+- Test coverage gaps</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h2 id="refactoring-prompts">Refactoring Prompts</h2>
+
+<p>Structure refactoring requests clearly:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="sh">"</span><span class="s">Refactor this code to:
+- Improve readability with descriptive variable names
+- Reduce complexity by extracting functions
+- Add proper error handling
+- Include type hints
+- Maintain backward compatibility</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ol>
+  <li><strong>Be specific</strong> about Python version, frameworks, and libraries</li>
+  <li><strong>Include context</strong> about your existing codebase structure</li>
+  <li><strong>Request tests</strong> alongside implementation</li>
+  <li><strong>Reference conventions</strong> (PEP 8, type hints, docstrings)</li>
+  <li><strong>Specify requirements</strong> for performance, security, and maintainability</li>
+</ol>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://peps.python.org/pep-0008/">PEP 8 Style Guide</a></li>
+  <li><a href="https://docs.python.org/3/library/typing.html">Type Hints Documentation</a></li>
+  <li><a href="https://docs.pytest.org/">Pytest Documentation</a></li>
+  <li><a href="https://docs.python.org/3/">Python Prompting Guide</a></li>
+</ul>
+
+<p>By following these patterns, you’ll get more accurate and useful responses from AI coding assistants when working with Python codebases.</p>]]></content><author><name>Greg Nazar</name></author><category term="tips" /><category term="python" /><category term="prompting" /><category term="ai" /><summary type="html"><![CDATA[Introduction]]></summary></entry><entry><title type="html">Getting Started with AGENTS.md</title><link href="http://localhost:4000/getting-started/2025/01/09/getting-started-with-agents.html" rel="alternate" type="text/html" title="Getting Started with AGENTS.md" /><published>2025-01-09T00:00:00-05:00</published><updated>2025-01-09T00:00:00-05:00</updated><id>http://localhost:4000/getting-started/2025/01/09/getting-started-with-agents</id><content type="html" xml:base="http://localhost:4000/getting-started/2025/01/09/getting-started-with-agents.html"><![CDATA[<h2 id="introduction">Introduction</h2>
+
+<p>AGENTS.md is an emerging open standard that provides a dedicated space for AI coding agents to understand project-specific context, conventions, and instructions. Think of it as a README specifically designed for AI assistants.</p>
+
+<h2 id="what-is-agentsmd">What is AGENTS.md?</h2>
+
+<p>AGENTS.md complements your existing README.md by containing the detailed context that coding agents need but might clutter human-focused documentation. It’s adopted by over 60,000 open-source projects and works across multiple AI coding platforms.</p>
+
+<h2 id="key-benefits">Key Benefits</h2>
+
+<h3 id="1-persistent-context">1. Persistent Context</h3>
+<p>Unlike chat sessions that reset, AGENTS.md provides persistent project knowledge that survives across sessions and different AI tools.</p>
+
+<h3 id="2-standardized-format">2. Standardized Format</h3>
+<p>The predictable structure makes it easy for AI agents to quickly find relevant information about your project.</p>
+
+<h3 id="3-tool-agnostic">3. Tool Agnostic</h3>
+<p>Works with multiple AI coding platforms including GitHub Copilot, Claude, and other AI assistants.</p>
+
+<h2 id="essential-sections">Essential Sections</h2>
+
+<h3 id="project-overview">Project Overview</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Project Overview</span>
+Brief description of what this project does and its purpose.
+</code></pre></div></div>
+
+<h3 id="tech-stack">Tech Stack</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Tech Stack</span>
+<span class="p">-</span> Framework: React, Vue, etc.
+<span class="p">-</span> Language: TypeScript, Python, etc.
+<span class="p">-</span> Testing: Jest, Pytest, etc.
+<span class="p">-</span> Build tools: Webpack, Vite, etc.
+</code></pre></div></div>
+
+<h3 id="code-conventions">Code Conventions</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Code Conventions</span>
+<span class="p">-</span> Use TypeScript strict mode
+<span class="p">-</span> Single quotes, no semicolons
+<span class="p">-</span> Functional patterns preferred
+<span class="p">-</span> Component naming: PascalCase
+</code></pre></div></div>
+
+<h3 id="build-commands">Build Commands</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Build Commands</span>
+<span class="gh"># Development</span>
+npm run dev
+
+<span class="gh"># Testing</span>
+npm test
+
+<span class="gh"># Production build</span>
+npm run build
+</code></pre></div></div>
+
+<h2 id="best-practices">Best Practices</h2>
+
+<h3 id="1-be-specific">1. Be Specific</h3>
+<p>Instead of “use good variable names,” specify “use camelCase for variables, PascalCase for components.”</p>
+
+<h3 id="2-include-examples">2. Include Examples</h3>
+<p>Show, don’t just tell. Include code examples of preferred patterns.</p>
+
+<h3 id="3-update-regularly">3. Update Regularly</h3>
+<p>Keep AGENTS.md in sync with your project’s evolution.</p>
+
+<h3 id="4-focus-on-ai-needs">4. Focus on AI-Needs</h3>
+<p>Include information that helps AI agents understand your project better than a human README would.</p>
+
+<h2 id="common-patterns">Common Patterns</h2>
+
+<h3 id="testing-guidelines">Testing Guidelines</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Testing</span>
+<span class="p">-</span> Unit tests with Jest
+<span class="p">-</span> Integration tests with Cypress
+<span class="p">-</span> Coverage minimum: 80%
+<span class="p">-</span> Test file naming: <span class="err">*</span>.test.ts
+</code></pre></div></div>
+
+<h3 id="git-workflow">Git Workflow</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Git Workflow</span>
+<span class="p">-</span> Feature branches: feature/description
+<span class="p">-</span> Commit format: type(scope): description
+<span class="p">-</span> PR templates required
+<span class="p">-</span> Automated checks on push
+</code></pre></div></div>
+
+<h3 id="code-style">Code Style</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Code Style</span>
+<span class="p">-</span> ESLint configuration: .eslintrc.js
+<span class="p">-</span> Prettier for formatting
+<span class="p">-</span> Pre-commit hooks with Husky
+<span class="p">-</span> VS Code settings in .vscode/
+</code></pre></div></div>
+
+<h2 id="integration-with-ai-tools">Integration with AI Tools</h2>
+
+<p>Most AI coding tools automatically detect and use AGENTS.md files. When you update your AGENTS.md, the changes take effect in your next AI session.</p>
+
+<h2 id="example-template">Example Template</h2>
+
+<p>Here’s a minimal template to get started:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># AGENTS.md</span>
+
+<span class="gu">## Project Overview</span>
+[Your project description]
+
+<span class="gu">## Tech Stack</span>
+[List your technologies]
+
+<span class="gu">## Code Conventions</span>
+[Your coding standards]
+
+<span class="gu">## Build Commands</span>
+[Your development commands]
+</code></pre></div></div>
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li>AGENTS.md provides persistent context for AI coding agents</li>
+  <li>Use it for project-specific information that helps AI assistants</li>
+  <li>Keep it updated as your project evolves</li>
+  <li>Focus on conventions and patterns that guide AI behavior</li>
+  <li>Complement, don’t replace, your existing README.md</li>
+</ul>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://agents.md/">Official AGENTS.md specification</a></li>
+  <li><a href="https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md/">GitHub’s guide to AGENTS.md</a></li>
+  <li><a href="https://github.com/search?q=path:AGENTS.md+NOT+is:fork">Community examples</a></li>
+</ul>
+
+<p>Start by creating a simple AGENTS.md file in your project root and expand it as you discover what information helps your AI coding assistant work more effectively.</p>]]></content><author><name>Greg Nazar</name></author><category term="getting-started" /><category term="agents" /><category term="ai" /><category term="documentation" /><summary type="html"><![CDATA[Introduction]]></summary></entry><entry><title type="html">TypeScript Patterns for AI Coding</title><link href="http://localhost:4000/tips/2025/01/09/typescript-patterns-ai.html" rel="alternate" type="text/html" title="TypeScript Patterns for AI Coding" /><published>2025-01-09T00:00:00-05:00</published><updated>2025-01-09T00:00:00-05:00</updated><id>http://localhost:4000/tips/2025/01/09/typescript-patterns-ai</id><content type="html" xml:base="http://localhost:4000/tips/2025/01/09/typescript-patterns-ai.html"><![CDATA[<h2 id="introduction">Introduction</h2>
+
+<p>TypeScript’s type system and tooling make it particularly well-suited for AI-assisted development. Understanding how to effectively prompt AI tools for TypeScript development can significantly improve code quality and development speed.</p>
+
+<h2 id="typescript-specific-prompting">TypeScript-Specific Prompting</h2>
+
+<h3 id="1-type-first-prompts">1. Type-First Prompts</h3>
+
+<p>Always start with type definitions:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Instead of: "Create a user management function"</span>
+<span class="c1">// Use: "Create a user management function with these types:</span>
+<span class="kr">interface</span> <span class="nx">User</span> <span class="p">{</span>
+  <span class="nl">id</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">email</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">role</span><span class="p">:</span> <span class="dl">'</span><span class="s1">admin</span><span class="dl">'</span> <span class="o">|</span> <span class="dl">'</span><span class="s1">user</span><span class="dl">'</span><span class="p">;</span>
+  <span class="nl">createdAt</span><span class="p">:</span> <span class="nb">Date</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">interface</span> <span class="nx">CreateUserRequest</span> <span class="p">{</span>
+  <span class="nl">email</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">role</span><span class="p">:</span> <span class="dl">'</span><span class="s1">admin</span><span class="dl">'</span> <span class="o">|</span> <span class="dl">'</span><span class="s1">user</span><span class="dl">'</span><span class="p">;</span>
+<span class="p">}</span><span class="dl">"</span><span class="s2">
+</span></code></pre></div></div>
+
+<h3 id="2-strict-mode-prompts">2. Strict Mode Prompts</h3>
+
+<p>Specify TypeScript configuration:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create this component with TypeScript strict mode enabled:
+- No implicit any types
+- Strict null checks
+- No unused variables
+- Proper return type inference</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="3-framework-specific-patterns">3. Framework-Specific Patterns</h3>
+
+<h4 id="react-with-typescript">React with TypeScript</h4>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a React component with TypeScript:
+- Use functional components with hooks
+- Define proper props interface
+- Include forwardRef if needed
+- Use proper event handler types
+- Include children prop typing</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h4 id="nodejs-with-typescript">Node.js with TypeScript</h4>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create an Express route handler with TypeScript:
+- Use proper Request/Response types
+- Include async/await error handling
+- Define middleware types
+- Use proper status code types</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="advanced-typescript-prompting">Advanced TypeScript Prompting</h2>
+
+<h3 id="generic-type-patterns">Generic Type Patterns</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a generic repository pattern:
+interface Repository&lt;T&gt; {
+  findById(id: string): Promise&lt;T | null&gt;;
+  create(data: Omit&lt;T, 'id'&gt;): Promise&lt;T&gt;;
+  update(id: string, data: Partial&lt;T&gt;): Promise&lt;T&gt;;
+  delete(id: string): Promise&lt;void&gt;;
+}</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="utility-type-prompts">Utility Type Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create utility types for this interface:
+interface User {
+  id: string;
+  email: string;
+  password: string;
+  profile: UserProfile;
+}
+
+Generate:
+- CreateUserRequest (omit id, password)
+- UserResponse (omit password)
+- UpdateUserRequest (partial fields)</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="discriminated-union-prompts">Discriminated Union Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a discriminated union for API responses:
+type ApiResponse&lt;T&gt; = 
+  | { status: 'success'; data: T }
+  | { status: 'error'; error: string }
+  | { status: 'loading' };</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="code-organization-patterns">Code Organization Patterns</h2>
+
+<h3 id="module-structure-prompts">Module Structure Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a TypeScript module with this structure:
+- types/ (interface definitions)
+- services/ (business logic)
+- utils/ (helper functions)
+- constants/ (enum definitions)
+- index.ts (barrel exports)</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="barrel-export-prompts">Barrel Export Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create proper barrel exports for this module:
+// Export all types
+export type { User, Post, Comment } from './types';
+
+// Export all services
+export { UserService, PostService } from './services';
+
+// Re-export with aliases for convenience</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="testing-typescript-code">Testing TypeScript Code</h2>
+
+<h3 id="test-type-patterns">Test Type Patterns</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create Jest tests with TypeScript:
+- Use proper mocking types
+- Include type-safe test fixtures
+- Create typed mock factories
+- Use proper assertion types</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="component-testing">Component Testing</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create React Testing Library tests:
+- Use proper component props typing
+- Include user event types
+- Create typed render functions
+- Add accessibility test types</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="error-handling-patterns">Error Handling Patterns</h2>
+
+<h3 id="result-type-prompts">Result Type Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a Result type for error handling:
+type Result&lt;T, E = Error&gt; = 
+  | { success: true; data: T }
+  | { success: false; error: E };
+
+Use this pattern for async operations.</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="exception-handling">Exception Handling</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create custom error classes with TypeScript:
+class ValidationError extends Error {
+  constructor(
+    message: string,
+    public field: string,
+    public value: unknown
+  ) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="performance-optimization-prompts">Performance Optimization Prompts</h2>
+
+<h3 id="type-inference">Type Inference</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Optimize this code for better type inference:
+- Use const assertions where appropriate
+- Leverage type inference for better performance
+- Create specific types for better IntelliSense
+- Use readonly for immutable data</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="generic-constraints">Generic Constraints</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create generic functions with proper constraints:
+function createRepository&lt;T extends { id: string }&gt;(
+  modelName: string
+): Repository&lt;T&gt; {
+  // Implementation
+}</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="integration-patterns">Integration Patterns</h2>
+
+<h3 id="api-client-prompts">API Client Prompts</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create a type-safe API client:
+- Use proper axios response types
+- Include request interceptor types
+- Add error handling with typed responses
+- Create typed API endpoints</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="database-integration">Database Integration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create TypeScript database integration:
+- Use proper ORM types (Prisma/TypeORM)
+- Include migration type safety
+- Create typed query builders
+- Add transaction type safety</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="common-typescript-prompting-mistakes">Common TypeScript Prompting Mistakes</h2>
+
+<h3 id="1-ignoring-type-safety">1. Ignoring Type Safety</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ❌ Bad: "Create a function that returns data"</span>
+<span class="c1">// ✅ Good: "Create a function that returns Promise&lt;UserResponse&gt;"</span>
+</code></pre></div></div>
+
+<h3 id="2-using-any-type">2. Using <code class="language-plaintext highlighter-rouge">any</code> Type</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ❌ Bad: "Use any for flexibility"</span>
+<span class="c1">// ✅ Good: "Create proper type definitions instead of using any"</span>
+</code></pre></div></div>
+
+<h3 id="3-missing-null-checks">3. Missing Null Checks</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// ❌ Bad: "Access properties directly"</span>
+<span class="c1">// ✅ Good: "Include proper null checks with optional chaining"</span>
+</code></pre></div></div>
+
+<h2 id="refactoring-prompts">Refactoring Prompts</h2>
+
+<h3 id="type-migration">Type Migration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Migrate this JavaScript code to TypeScript:
+- Add proper type annotations
+- Create interface definitions
+- Include generic types where appropriate
+- Maintain backward compatibility</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="code-improvement">Code Improvement</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Improve this TypeScript code:
+- Reduce type complexity
+- Use utility types effectively
+- Improve type inference
+- Add better error messages</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="tooling-prompts">Tooling Prompts</h2>
+
+<h3 id="eslint-configuration">ESLint Configuration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create ESLint rules for TypeScript:
+- Enable @typescript-eslint/recommended
+- Add strict type checking rules
+- Include import/order rules
+- Configure prettier integration</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h3 id="build-configuration">Build Configuration</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">Create tsconfig.json for this project:
+- Enable strict mode
+- Include proper path mapping
+- Configure build targets
+- Add declaration file generation</span><span class="dl">"</span>
+</code></pre></div></div>
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ol>
+  <li><strong>Start with types</strong> - Define interfaces before implementation</li>
+  <li><strong>Be specific</strong> about TypeScript configuration and strictness</li>
+  <li><strong>Use generics</strong> appropriately for reusable code</li>
+  <li><strong>Include testing</strong> with proper type safety</li>
+  <li><strong>Leverage utility types</strong> for better type manipulation</li>
+</ol>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://www.typescriptlang.org/handbook/">TypeScript Handbook</a></li>
+  <li><a href="https://react-typescript-cheatsheet.netlify.app/">React TypeScript Cheatsheet</a></li>
+  <li><a href="https://typescript-eslint.io/rules/">TypeScript ESLint Rules</a></li>
+</ul>
+
+<p>By following these TypeScript-specific prompting patterns, you’ll get more type-safe and maintainable code from AI assistants.</p>]]></content><author><name>Greg Nazar</name></author><category term="tips" /><category term="typescript" /><category term="patterns" /><category term="ai" /><summary type="html"><![CDATA[Introduction]]></summary></entry></feed>

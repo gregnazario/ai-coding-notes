@@ -1,0 +1,136 @@
+<h2 id="introduction">Introduction</h2>
+
+<p>AGENTS.md is an emerging open standard that provides a dedicated space for AI coding agents to understand project-specific context, conventions, and instructions. Think of it as a README specifically designed for AI assistants.</p>
+
+<h2 id="what-is-agentsmd">What is AGENTS.md?</h2>
+
+<p>AGENTS.md complements your existing README.md by containing the detailed context that coding agents need but might clutter human-focused documentation. It’s adopted by over 60,000 open-source projects and works across multiple AI coding platforms.</p>
+
+<h2 id="key-benefits">Key Benefits</h2>
+
+<h3 id="1-persistent-context">1. Persistent Context</h3>
+<p>Unlike chat sessions that reset, AGENTS.md provides persistent project knowledge that survives across sessions and different AI tools.</p>
+
+<h3 id="2-standardized-format">2. Standardized Format</h3>
+<p>The predictable structure makes it easy for AI agents to quickly find relevant information about your project.</p>
+
+<h3 id="3-tool-agnostic">3. Tool Agnostic</h3>
+<p>Works with multiple AI coding platforms including GitHub Copilot, Claude, and other AI assistants.</p>
+
+<h2 id="essential-sections">Essential Sections</h2>
+
+<h3 id="project-overview">Project Overview</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Project Overview</span>
+Brief description of what this project does and its purpose.
+</code></pre></div></div>
+
+<h3 id="tech-stack">Tech Stack</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Tech Stack</span>
+<span class="p">-</span> Framework: React, Vue, etc.
+<span class="p">-</span> Language: TypeScript, Python, etc.
+<span class="p">-</span> Testing: Jest, Pytest, etc.
+<span class="p">-</span> Build tools: Webpack, Vite, etc.
+</code></pre></div></div>
+
+<h3 id="code-conventions">Code Conventions</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Code Conventions</span>
+<span class="p">-</span> Use TypeScript strict mode
+<span class="p">-</span> Single quotes, no semicolons
+<span class="p">-</span> Functional patterns preferred
+<span class="p">-</span> Component naming: PascalCase
+</code></pre></div></div>
+
+<h3 id="build-commands">Build Commands</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Build Commands</span>
+<span class="gh"># Development</span>
+npm run dev
+
+<span class="gh"># Testing</span>
+npm test
+
+<span class="gh"># Production build</span>
+npm run build
+</code></pre></div></div>
+
+<h2 id="best-practices">Best Practices</h2>
+
+<h3 id="1-be-specific">1. Be Specific</h3>
+<p>Instead of “use good variable names,” specify “use camelCase for variables, PascalCase for components.”</p>
+
+<h3 id="2-include-examples">2. Include Examples</h3>
+<p>Show, don’t just tell. Include code examples of preferred patterns.</p>
+
+<h3 id="3-update-regularly">3. Update Regularly</h3>
+<p>Keep AGENTS.md in sync with your project’s evolution.</p>
+
+<h3 id="4-focus-on-ai-needs">4. Focus on AI-Needs</h3>
+<p>Include information that helps AI agents understand your project better than a human README would.</p>
+
+<h2 id="common-patterns">Common Patterns</h2>
+
+<h3 id="testing-guidelines">Testing Guidelines</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Testing</span>
+<span class="p">-</span> Unit tests with Jest
+<span class="p">-</span> Integration tests with Cypress
+<span class="p">-</span> Coverage minimum: 80%
+<span class="p">-</span> Test file naming: <span class="err">*</span>.test.ts
+</code></pre></div></div>
+
+<h3 id="git-workflow">Git Workflow</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Git Workflow</span>
+<span class="p">-</span> Feature branches: feature/description
+<span class="p">-</span> Commit format: type(scope): description
+<span class="p">-</span> PR templates required
+<span class="p">-</span> Automated checks on push
+</code></pre></div></div>
+
+<h3 id="code-style">Code Style</h3>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Code Style</span>
+<span class="p">-</span> ESLint configuration: .eslintrc.js
+<span class="p">-</span> Prettier for formatting
+<span class="p">-</span> Pre-commit hooks with Husky
+<span class="p">-</span> VS Code settings in .vscode/
+</code></pre></div></div>
+
+<h2 id="integration-with-ai-tools">Integration with AI Tools</h2>
+
+<p>Most AI coding tools automatically detect and use AGENTS.md files. When you update your AGENTS.md, the changes take effect in your next AI session.</p>
+
+<h2 id="example-template">Example Template</h2>
+
+<p>Here’s a minimal template to get started:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># AGENTS.md</span>
+
+<span class="gu">## Project Overview</span>
+[Your project description]
+
+<span class="gu">## Tech Stack</span>
+[List your technologies]
+
+<span class="gu">## Code Conventions</span>
+[Your coding standards]
+
+<span class="gu">## Build Commands</span>
+[Your development commands]
+</code></pre></div></div>
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li>AGENTS.md provides persistent context for AI coding agents</li>
+  <li>Use it for project-specific information that helps AI assistants</li>
+  <li>Keep it updated as your project evolves</li>
+  <li>Focus on conventions and patterns that guide AI behavior</li>
+  <li>Complement, don’t replace, your existing README.md</li>
+</ul>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://agents.md/">Official AGENTS.md specification</a></li>
+  <li><a href="https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md/">GitHub’s guide to AGENTS.md</a></li>
+  <li><a href="https://github.com/search?q=path:AGENTS.md+NOT+is:fork">Community examples</a></li>
+</ul>
+
+<p>Start by creating a simple AGENTS.md file in your project root and expand it as you discover what information helps your AI coding assistant work more effectively.</p>

@@ -1,0 +1,125 @@
+# Site settings
+title: AI Coding Notes
+description: Tips and tricks for coding with AI, including AGENTS.md examples and codebase patterns
+url: "https://ai.gnazar.io"
+baseurl: ""
+
+# Theme
+remote_theme: mmistakes/minimal-mistakes@4.24.0
+minimal_mistakes_skin: "default"
+
+# Site configuration
+locale: "en-US"
+timezone: America/New_York
+
+# Author
+author:
+  name: "Greg Nazar"
+  avatar: "/assets/images/bio-photo.jpg"
+  bio: "Sharing tips and tricks for AI-assisted coding"
+  location: "Remote"
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/gnazar"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-github-metadata
+
+# Collections
+collections:
+  agents:
+    output: true
+    permalink: /:collection/:name/
+
+# Defaults
+defaults:
+  # _posts
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      comments: true
+      share: true
+      related: true
+  # _pages
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
+  # _agents
+  - scope:
+      path: ""
+      type: agents
+    values:
+      layout: single
+      author_profile: false
+
+# Search
+search: true
+
+# Comments
+comments:
+  provider: "utterances"
+  utterances:
+    theme: "github-light"
+    issue_term: "pathname"
+    repo: "gnazar/ai-coding-notes"
+
+# Table of Contents
+toc:
+  enabled: true
+  h_min: 1
+  h_max: 6
+
+# SEO
+twitter:
+  username: gnazar
+  card: summary
+
+social:
+  name: Greg Nazar
+  links:
+    - https://github.com/gnazar
+
+# Analytics
+google_analytics: false
+
+# Include custom JavaScript
+include:
+  - _pages
+  - _posts
+
+# Exclude from processing
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - README.md
+  - PLAN.md

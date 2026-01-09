@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+<!-- Include Table of Contents functionality -->
+<script>
+  // TOC configuration from Jekyll
+  window.siteConfig = {
+    toc: {
+      enabled: {{ site.toc.enabled | default: true }},
+      h_min: {{ site.toc.h_min | default: 1 }},
+      h_max: {{ site.toc.h_max | default: 6 }}
+    }
+  };
+</script>
+<script src="{{ '/assets/js/toc.js' | relative_url }}"></script>
+
+{{ content }}

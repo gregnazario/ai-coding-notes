@@ -1,0 +1,35 @@
+<!-- Utterances comments script -->
+<script src="https://utteranc.es/client.js"
+        repo="gnazar/ai-coding-notes"
+        issue-term="pathname"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script>
+
+<!-- Dark mode support for comments -->
+<script>
+  // Update utterances theme based on site theme
+  function updateUtterancesTheme() {
+    const utterances = document.querySelector('.utterances-frame');
+    if (utterances) {
+      const isDark = document.body.classList.contains('dark-mode') || 
+                    document.documentElement.getAttribute('data-theme') === 'dark';
+      const theme = isDark ? 'github-dark' : 'github-light';
+      utterances.contentWindow.postMessage({
+        type: 'set-theme',
+        theme: theme
+      }, 'https://utteranc.es');
+    }
+  }
+
+  // Listen for theme changes
+  const observer = new MutationObserver(updateUtterancesTheme);
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['class']
+  });
+
+  // Update theme when comments load
+  document.addEventListener('DOMContentLoaded', updateUtterancesTheme);
+</script>

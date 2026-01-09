@@ -1,0 +1,133 @@
+/* Custom green color scheme for AI Coding Notes */
+
+:root {
+  --primary-color: #2ecc71;
+  --primary-color-bright: #27ae60;
+  --primary-color-dark: #229954;
+  --accent-color: #16a085;
+  --background-color: #ffffff;
+  --text-color: #2c3e50;
+  --code-background: #f8f9fa;
+  --border-color: #ecf0f1;
+}
+
+/* Dark mode colors */
+[data-theme="dark"] {
+  --primary-color: #2ecc71;
+  --primary-color-bright: #27ae60;
+  --primary-color-dark: #229954;
+  --accent-color: #16a085;
+  --background-color: #1a1a1a;
+  --text-color: #ecf0f1;
+  --code-background: #2d3748;
+  --border-color: #4a5568;
+}
+
+/* Override Minimal Mistakes colors */
+.page__content {
+  a {
+    color: var(--primary-color);
+    
+    &:visited {
+      color: var(--primary-color-dark);
+    }
+    
+    &:hover {
+      color: var(--primary-color-bright);
+    }
+  }
+}
+
+/* Navigation */
+.greedy-nav {
+  background: var(--primary-color);
+  
+  a {
+    color: white;
+    
+    &:hover {
+      background: var(--primary-color-dark);
+    }
+  }
+}
+
+/* Sidebar */
+.author__urls {
+  a {
+    color: var(--primary-color);
+    
+    &:hover {
+      color: var(--primary-color-bright);
+    }
+  }
+}
+
+/* Code blocks */
+.highlight {
+  background: var(--code-background);
+  border: 1px solid var(--border-color);
+  
+  pre {
+    background: transparent;
+  }
+}
+
+/* Table of Contents */
+.toc {
+  background: var(--code-background);
+  border: 1px solid var(--border-color);
+  
+  a {
+    color: var(--primary-color);
+    
+    &:hover {
+      color: var(--primary-color-bright);
+    }
+  }
+}
+
+/* Search */
+.search__toggle {
+  color: var(--primary-color);
+  
+  &:hover {
+    color: var(--primary-color-bright);
+  }
+}
+
+/* Buttons */
+.btn {
+  background: var(--primary-color);
+  color: white;
+  
+  &:hover {
+    background: var(--primary-color-dark);
+  }
+}
+
+/* Notices */
+.notice {
+  border-left: 4px solid var(--primary-color);
+  
+  &--info {
+    border-left-color: var(--accent-color);
+  }
+}
+
+/* Custom header styling */
+.masthead {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+}
+
+/* Footer styling */
+.page__footer {
+  background: var(--code-background);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Responsive adjustments */
+@media screen and (min-width: 37.5em) {
+  .greedy-nav {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  }
+}
